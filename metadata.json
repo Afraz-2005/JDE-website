@@ -1,0 +1,6 @@
+{
+  "name": "Jde",
+  "description": "Minimalist e-commerce website for the Jde clothing brand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
