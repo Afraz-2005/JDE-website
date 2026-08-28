@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
+import { api } from '../lib/api';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -8,8 +9,7 @@ export default function Home() {
   const [sortOption, setSortOption] = useState<string>('recommended');
 
   useEffect(() => {
-    fetch('/api/products')
-      .then(res => res.json())
+    api.getProducts()
       .then(data => {
         setProducts(data);
         setLoading(false);

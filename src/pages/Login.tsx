@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useStore } from '../store';
 import { useNavigate, Link } from 'react-router-dom';
+import { api } from '../lib/api';
 
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
@@ -18,26 +19,18 @@ export default function Login() {
     setLoading(true);
     setError('');
 
-    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
-    const body = isLogin ? { email, password } : { email, password, name };
-
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      
-      const data = await res.json();
-      
-      if (res.ok) {
-        setUser(data);
-        navigate('/');
+      let data;
+      if (isLogin) {
+        data = await api.login({ email, password });
       } else {
-        setError(data.error || 'Authentication failed');
+        data = await api.register({ email, password, name });
       }
-    } catch (err) {
-      setError('An error occurred. Please try again.');
+      
+      setUser(data);
+      navigate('/');
+    } catch (err: any) {
+      setError(err.message || 'An error occurred. Please try again.');
     } finally {
       setLoading(false);
     }

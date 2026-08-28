@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Order } from '../types';
 import { formatCurrency } from '../lib/utils';
 import { CheckCircle2, Package, Truck } from 'lucide-react';
+import { api } from '../lib/api';
 
 export default function OrderTracking() {
   const { id } = useParams<{ id: string }>();
@@ -10,10 +11,10 @@ export default function OrderTracking() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/orders/${id}`)
-      .then(res => res.json())
+    if (!id) return;
+    api.getOrder(id)
       .then(data => {
-        if (!data.error) setOrder(data);
+        setOrder(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));

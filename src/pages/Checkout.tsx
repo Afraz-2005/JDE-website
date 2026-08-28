@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { useNavigate, Link } from 'react-router-dom';
 import { formatCurrency } from '../lib/utils';
 import { ChevronLeft } from 'lucide-react';
+import { api } from '../lib/api';
 
 export default function Checkout() {
   const { cart, clearCart, user } = useStore();
@@ -35,23 +36,16 @@ export default function Checkout() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: cart,
-          total,
-          email: formData.email,
-          shippingAddress: `${formData.address}, ${formData.city} ${formData.postalCode}`,
-          guest: !user
-        })
+      const order = await api.createOrder({
+        items: cart,
+        total,
+        email: formData.email,
+        shippingAddress: `${formData.address}, ${formData.city} ${formData.postalCode}`,
+        guest: !user
       });
 
-      if (res.ok) {
-        const order = await res.json();
-        clearCart();
-        navigate(`/order-tracking/${order.id}`);
-      }
+      clearCart();
+      navigate(`/order-tracking/${order.id}`);
     } catch (err) {
       console.error("Checkout failed", err);
     } finally {

@@ -4,6 +4,7 @@ import { Product } from '../types';
 import { useStore } from '../store';
 import { formatCurrency } from '../lib/utils';
 import { ChevronLeft } from 'lucide-react';
+import { api } from '../lib/api';
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -13,11 +14,10 @@ export default function ProductDetail() {
   const { addToCart } = useStore();
 
   useEffect(() => {
-    fetch(`/api/products/${id}`)
-      .then(res => res.json())
+    if (!id) return;
+    api.getProduct(id)
       .then(data => {
-        if (data.error) navigate('/');
-        else setProduct(data);
+        setProduct(data);
         setLoading(false);
       })
       .catch(() => navigate('/'));

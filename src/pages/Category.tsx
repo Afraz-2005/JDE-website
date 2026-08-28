@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
+import { api } from '../lib/api';
 
 export default function Category() {
   const { id } = useParams<{ id: string }>();
@@ -13,8 +14,7 @@ export default function Category() {
 
   useEffect(() => {
     setLoading(true);
-    fetch('/api/products')
-      .then(res => res.json())
+    api.getProducts()
       .then(data => {
         // Match the category string (accounting for "Bags" vs "BAGS & LEATHER GOODS" loosely if needed)
         const filtered = data.filter((p: Product) => 
